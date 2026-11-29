@@ -2,7 +2,9 @@ package com.mythicmetals.compat;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
+import com.mythicmetals.api.v2.ArmorSet;
 import com.mythicmetals.api.v2.Material;
+import com.mythicmetals.item.armor.MythicArmorSets;
 import com.mythicmetals.item.component.MythicDataComponents;
 import com.mythicmetals.item.component.TidesingerPatternComponent;
 import com.mythicmetals.item.MythicMaterials;
@@ -20,11 +22,11 @@ import java.util.List;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
-public class IsometricArmorStandExporter {
+public class WikiRendererArmorStandExporter {
 
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
         dispatcher.register(literal("mythicmetals-batch-render-armor")
-            .executes(IsometricArmorStandExporter::batchRenderArmor)
+            .executes(WikiRendererArmorStandExporter::batchRenderArmor)
         );
     }
 
@@ -33,20 +35,14 @@ public class IsometricArmorStandExporter {
 
         ReflectionUtils.iterateAccessibleStaticFields(MythicMaterials.class, Material.class, (material, name, field) -> {
             if (material != MythicMaterials.TIDESINGER && material.armorSet() != null) {
-                var armorSet = material.armorSet();
-                var armorStand = new ArmorStand(EntityType.ARMOR_STAND, context.getSource().getLevel());
-                armorSet.getPlayerItems().forEach(armorItem -> {
-                    var armorStack = armorItem.getDefaultInstance();
-                    var equippableComponent = armorStack.get(DataComponents.EQUIPPABLE);
-                    if (equippableComponent != null) {
-                        armorStand.setItemSlot(equippableComponent.slot(), armorStack);
-                    }
-                });
-                armorStand.setNoBasePlate(true);
-                armorStand.setInvisible(true);
-                renderables.add(EntityRenderable.fromEntity(armorStand));
+                addArmorSetToRenderables(material.armorSet(), context, renderables);
+            }
+            // osmium chainmail handling
+            if (material == MythicMaterials.OSMIUM) {
+                addArmorSetToRenderables(MythicArmorSets.OSMIUM_CHAINMAIL, context, renderables);
             }
         });
+
 
         // Handle Tidesinger specifically, since it has five distinct variants
         if (MythicMaterials.TIDESINGER.armorSet() == null) return 1;
@@ -70,5 +66,19 @@ public class IsometricArmorStandExporter {
         ScreenSchedulerAndSaver.schedule(renderScreen);
 
         return 1;
+    }
+
+    private static void addArmorSetToRenderables(ArmorSet armorSet, CommandContext<FabricClientCommandSource> context, List<EntityRenderable> renderables) {
+        var armorStand = new ArmorStand(EntityType.ARMOR_STAND, context.getSource().getLevel());
+        armorSet.getPlayerItems().forEach(armorItem -> {
+            var armorStack = armorItem.getDefaultInstance();
+            var equippableComponent = armorStack.get(DataComponents.EQUIPPABLE);
+            if (equippableComponent != null) {
+                armorStand.setItemSlot(equippableComponent.slot(), armorStack);
+            }
+        });
+        armorStand.setNoBasePlate(true);
+        armorStand.setInvisible(true);
+        renderables.add(EntityRenderable.fromEntity(armorStand));
     }
 }

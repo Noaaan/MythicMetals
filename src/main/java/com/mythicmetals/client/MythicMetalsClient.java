@@ -2,13 +2,12 @@ package com.mythicmetals.client;
 
 import com.mythicmetals.api.v2.client.CustomArmorModel;
 import com.mythicmetals.api.v2.client.CustomArmorModelItem;
-import com.mythicmetals.block.entity.RegisterBlockEntityTypes;
 import com.mythicmetals.client.models.MythicModelHandler;
 import com.mythicmetals.client.properties.HasDrillFuelProperty;
 import com.mythicmetals.client.properties.MidasGoldProperty;
 import com.mythicmetals.client.properties.TrueTimeProperty;
 import com.mythicmetals.client.rendering.*;
-import com.mythicmetals.compat.IsometricArmorStandExporter;
+import com.mythicmetals.compat.WikiRendererArmorStandExporter;
 import com.mythicmetals.data.MythicTags;
 import com.mythicmetals.entity.MythicEntities;
 import com.mythicmetals.item.component.*;
@@ -26,7 +25,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.Sheets;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -82,7 +80,7 @@ public class MythicMetalsClient implements ClientModInitializer {
         EntityRendererRegistry.register(MythicEntities.RUNITE_ARROW_ENTITY_TYPE, RuniteArrowEntityRenderer::new);
 
         if (FabricLoader.getInstance().isModLoaded("wikirenderer")) {
-            ClientCommandRegistrationCallback.EVENT.register((dispatcher, _) -> IsometricArmorStandExporter.register(dispatcher));
+            ClientCommandRegistrationCallback.EVENT.register((dispatcher, _) -> WikiRendererArmorStandExporter.register(dispatcher));
         }
 
         // TODO - Enchanted Block renderer for Enchanted Midas Gold Block
