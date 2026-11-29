@@ -19,6 +19,7 @@
 - KrimsonCinder
 - Kingame
 - Icedmi
+- Nazgul Movsum
 
 Thank you all for making awesome new textures for the mod.
 

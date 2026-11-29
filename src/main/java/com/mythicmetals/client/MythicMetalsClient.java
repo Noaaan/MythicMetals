@@ -63,6 +63,7 @@ public class MythicMetalsClient implements ClientModInitializer {
             }
             if (entityType.equals(EntityType.PLAYER) && !hasRegistered) {
                 var renderer = createCustomArmorRenderer(context);
+                @SuppressWarnings("SuspiciousToArrayCall")
                 Item[] armors = BuiltInRegistries.ITEM.stream()
                     .filter(i -> i instanceof CustomArmorModelItem)
                     .toArray(Item[]::new);

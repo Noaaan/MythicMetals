@@ -295,7 +295,7 @@ public class MythicMaterials {
         .addSmithingTemplate(MYTHRIL_DRILL_SMITHING_TEMPLATE, MythicSmithingTemplates.MYTHRIL_DRILL, false)
         .createDefaultTools(MythicToolMaterials.MYTHRIL, ToolSet.AttackSpeeds.FASTER, MythicSpearStats.MYTHRIL)
         .addExtraItem(MYTHRIL_DRILL, MythicTools.MYTHRIL_DRILL)
-        .createDefaultArmor(MythicArmorMaterials.MYTHRIL)
+        .createCustomHelmetArmorSet(MythicArmorMaterials.MYTHRIL, MythicModelIdentifiers.MYTHRIL_ARMOR)
         .finish();
 
     public static final Material ORICHALCUM = Material.Builder.create("orichalcum", MaterialType.INGOT_BLASTING)
@@ -308,7 +308,7 @@ public class MythicMaterials {
         )
         .createDefaultTools(MythicToolMaterials.ORICHALCUM, ToolSet.AttackSpeeds.DEFAULT, MythicSpearStats.ORICHALCUM)
         .addExtraItem(ORICHALCUM_HAMMER, MythicTools.ORICHALCUM_HAMMER)
-        .createDefaultArmor(MythicArmorMaterials.ORICHALCUM)
+        .createCustomHelmetArmorSet(MythicArmorMaterials.ORICHALCUM, MythicModelIdentifiers.ORICHALCUM_ARMOR)
         .finish();
 
     public static final Material OSMIUM = Material.Builder.create("osmium", MaterialType.INGOT)

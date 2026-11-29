@@ -18,9 +18,9 @@ public class PalladiumArmorModel {
         var head = root.addOrReplaceChild("head",
             CubeListBuilder.create()
                 .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F, new CubeDeformation(0.75F))
-                .texOffs(30, 59 - 32).addBox(-7.5F, -3.5F - 3.5f, -0.25F, 15.0F, 3.0F, 2.0F, CubeDeformation.NONE)
-                .texOffs(56, 52 - 32).addBox(5.5F, -7.5F - 3.5f, -0.25F, 2.0F, 4.0F, 2.0F, CubeDeformation.NONE)
-                .texOffs(44, 49 - 32).addBox(-7.5F, -7.5F - 3.5f, -0.25F, 2.0F, 4.0F, 2.0F, CubeDeformation.NONE),
+                .texOffs(30, 27).addBox(-7.5F, -3.5F - 3.5f, -0.25F, 15.0F, 3.0F, 2.0F, CubeDeformation.NONE)
+                .texOffs(56, 20).addBox(5.5F, -7.5F - 3.5f, -0.25F, 2.0F, 4.0F, 2.0F, CubeDeformation.NONE)
+                .texOffs(44, 17).addBox(-7.5F, -7.5F - 3.5f, -0.25F, 2.0F, 4.0F, 2.0F, CubeDeformation.NONE),
             PartPose.ZERO
         );
 

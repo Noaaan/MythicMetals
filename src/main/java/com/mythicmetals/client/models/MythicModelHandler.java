@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 
 public class MythicModelHandler {
-    // FIXME - Rename and move armor
     public static final ModelLayerLocation ADAMANTITE_ARMOR = model("adamantite_armor");
     public static final ModelLayerLocation LEGENDARY_BANGLUM_ARMOR = model("banglum_armor");
     public static final ModelLayerLocation CARMOT_SWIRL = model("carmot_swirl");
@@ -23,6 +22,8 @@ public class MythicModelHandler {
     public static final ModelLayerLocation BABY_CELESTIUM_ELYTRA = model("baby_celestium_elytra");
     public static final ModelLayerLocation HALLOWED_ARMOR = model("hallowed_armor");
     public static final ModelLayerLocation METALLURGIUM_ARMOR = model("metallurgium_armor");
+    private static final ModelLayerLocation MYTHRIL_ARMOR = model("mythril_armor");
+    public static final ModelLayerLocation ORICHALCUM_ARMOR = model("orichalcum_armor");
     public static final ModelLayerLocation RUNITE_ARMOR = model("runite_armor");
     public static final ModelLayerLocation TIDESINGER_ARMOR = model("tidesinger_armor");
     public static final ModelLayerLocation BANGLUM_TNT_MINECART = model("banglum_tnt_minecart");
@@ -38,11 +39,13 @@ public class MythicModelHandler {
         consumer.accept(PALLADIUM_MINECART, MinecartModel.createBodyLayer());
         consumer.accept(CELESTIUM_ELYTRA, ElytraModel.createLayer());
         consumer.accept(BABY_CELESTIUM_ELYTRA, ElytraModel.createLayer().apply(ElytraModel.BABY_TRANSFORMER));
-        consumer.accept(LEGENDARY_BANGLUM_ARMOR, LayerDefinition.create(BanglumArmorModel.getModelData(), 64, 32));
+        consumer.accept(LEGENDARY_BANGLUM_ARMOR, LayerDefinition.create(LegendaryBangModel.getModelData(), 64, 32));
         consumer.accept(PALLADIUM_ARMOR, LayerDefinition.create(PalladiumArmorModel.getModelData(), 64, 32));
         consumer.accept(CARMOT_SWIRL, LayerDefinition.create(PlayerModel.createMesh(new CubeDeformation(1.15f), false), 64, 32));
         consumer.accept(HALLOWED_ARMOR, LayerDefinition.create(HallowedArmorModel.getModelData(), 64, 32));
         consumer.accept(METALLURGIUM_ARMOR, LayerDefinition.create(MetallurgiumArmorModel.getModelData(), 64, 32));
+        consumer.accept(MYTHRIL_ARMOR, LayerDefinition.create(MythrilArmorModel.getModelData(), 64, 32));
+        consumer.accept(ORICHALCUM_ARMOR, LayerDefinition.create(OrichalcumArmorModel.getModelData(), 64, 32));
         consumer.accept(RUNITE_ARMOR, LayerDefinition.create(RuniteArmorModel.getModelData(), 64, 32));
         consumer.accept(TIDESINGER_ARMOR, LayerDefinition.create(TidesingerArmorModel.getModelData(), 128, 128));
         consumer.accept(STAR_PLATINUM_CLOAK, StarPlatCloakModel.getTexturedModelData());
@@ -54,6 +57,8 @@ public class MythicModelHandler {
         MODELS.put(MythicModelIdentifiers.HALLOWED_ARMOR, HALLOWED_ARMOR);
         MODELS.put(MythicModelIdentifiers.LEGENDARY_BANGLUM_ARMOR, LEGENDARY_BANGLUM_ARMOR);
         MODELS.put(MythicModelIdentifiers.METALLURGIUM_ARMOR, METALLURGIUM_ARMOR);
+        MODELS.put(MythicModelIdentifiers.MYTHRIL_ARMOR, MYTHRIL_ARMOR);
+        MODELS.put(MythicModelIdentifiers.ORICHALCUM_ARMOR, ORICHALCUM_ARMOR);
         MODELS.put(MythicModelIdentifiers.PALLADIUM_ARMOR, PALLADIUM_ARMOR);
         MODELS.put(MythicModelIdentifiers.RUNITE_ARMOR, RUNITE_ARMOR);
     }
