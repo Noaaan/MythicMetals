@@ -13,7 +13,7 @@ A HUGE thank you to thyreo for the all the amazing Spear textures, and a small t
 
 For addon developers there have been major changes in the codebase. 
 The main change is that everything related to the mod is now bundled in a `Material`, which holds all blocks, tools, and armor associated with it.
-If you need to iterate through them, say to add your own custom items, then I recommend check out the `MaterialRegistrationCallback` or the maps in `MaterialHelper`. 
+If you need to iterate through them, say to add your own custom items, then I recommend check out the `MaterialRegistrationCallback` or the maps in `MaterialHelper`.
 
 ### Upcoming config update
 
@@ -48,6 +48,17 @@ Specifically, the affected abilities between 1.21.4 and this version are the fol
 
 There have been many different changes with this port. A lot specifically due to vanilla changes,
 but most of the changes come from the rework of the Mythic Metals codebase itself.
+
+### New Armor Models
+
+Shoutout to Nazgul Movsum, who I commissioned from [Nazguls Forge](https://mcmodels.net/vendors/262/nazguls-forge) over at mcmodels!
+The following sets now have new armor models:
+
+- Carmot
+- Legendary Banglum
+- Mythril
+- Orichalcum
+- Osmium Chainmail
 
 ### Mining Level changes
 
