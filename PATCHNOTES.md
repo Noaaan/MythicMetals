@@ -129,6 +129,7 @@ Add your items to `#mythicmetals:adds_fold_to_midas_gold_sword`.
 - Fixed not being able to punch Banglum TNT
 - Carmot Bell can now be broken with only your hand (no pickaxe required)
 - The Carmot Bell cooldown now applies per-player as well as per-block
+- Fixed Overgrown Prometheum not applying its buffs correctly (#331, thanks crunchycakes)
 
 ### Known Issues
 

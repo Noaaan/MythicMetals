@@ -81,11 +81,11 @@ public record PrometheumComponent(int durabilityRepaired) {
         return stack.getOrDefault(MythicDataComponents.PROMETHEUM, DEFAULT).durabilityRepaired > OVERGROWN_THRESHOLD;
     }
 
-    public static AttributeModifier createOvergrownModifier(PrometheumComponent component, ItemStack stack, int base) {
-        return createOvergrownModifier(component, stack, base, EquipmentSlot.MAINHAND);
+    public static AttributeModifier createOvergrownModifier(PrometheumComponent component, int base) {
+        return createOvergrownModifier(component, base, EquipmentSlot.MAINHAND);
     }
 
-    public static AttributeModifier createOvergrownModifier(PrometheumComponent component, ItemStack stack, int base, EquipmentSlot slot) {
+    public static AttributeModifier createOvergrownModifier(PrometheumComponent component, int base, EquipmentSlot slot) {
         var id = switch (slot.getType()) {
             case HAND -> DAMAGE_BONUS_ID;
             case HUMANOID_ARMOR, ANIMAL_ARMOR, SADDLE -> ARMOR_BONUS_ID;
@@ -93,18 +93,18 @@ public record PrometheumComponent(int durabilityRepaired) {
         int bonus = base;
         bonus += component.durabilityRepaired() > (OVERGROWN_THRESHOLD * 2) ? 2 : 1;
         return new AttributeModifier(
-            id,
+            id.withSuffix("_" + slot.getName()),
             bonus,
             AttributeModifier.Operation.ADD_VALUE
         );
     }
 
-    public static AttributeModifier createOvergrownToughnessModifier(PrometheumComponent component, ItemStack stack, int base) {
+    public static AttributeModifier createOvergrownToughnessModifier(PrometheumComponent component, ItemStack stack, int base, EquipmentSlot slot) {
         int bonus = base;
         bonus += component.durabilityRepaired() > (OVERGROWN_THRESHOLD * 2) ? 2 : 1;
         bonus += EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) ? 1 : 0;
         return new AttributeModifier(
-            TOUGHNESS_BONUS_ID,
+            TOUGHNESS_BONUS_ID.withSuffix("_" + slot.getName()),
             bonus,
             AttributeModifier.Operation.ADD_VALUE);
     }

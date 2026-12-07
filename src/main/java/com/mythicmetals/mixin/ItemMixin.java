@@ -45,11 +45,19 @@ public abstract class ItemMixin {
                     var equippableComponent = itemStack.get(DataComponents.EQUIPPABLE);
                     assert equippableComponent != null;
                     var changedComponent = attributeComponent
-                        .withModifierAdded(Attributes.ARMOR, createOvergrownModifier(prometheumComponent, itemStack, 1, equippableComponent.slot()), EquipmentSlotGroup.bySlot(equippableComponent.slot()))
-                        .withModifierAdded(Attributes.ARMOR_TOUGHNESS, createOvergrownToughnessModifier(prometheumComponent, itemStack, 0), EquipmentSlotGroup.bySlot(equippableComponent.slot()));
+                        .withModifierAdded(
+                            Attributes.ARMOR,
+                            createOvergrownModifier(prometheumComponent, 1, equippableComponent.slot()),
+                            EquipmentSlotGroup.bySlot(equippableComponent.slot())
+                        )
+                        .withModifierAdded(
+                            Attributes.ARMOR_TOUGHNESS,
+                            createOvergrownToughnessModifier(prometheumComponent, itemStack, 0, equippableComponent.slot()),
+                            EquipmentSlotGroup.bySlot(equippableComponent.slot())
+                        );
                     itemStack.set(DataComponents.ATTRIBUTE_MODIFIERS, changedComponent);
                 } else if (itemStack.has(DataComponents.TOOL)) {
-                    var modifier = createOvergrownModifier(prometheumComponent, itemStack, 0);
+                    var modifier = createOvergrownModifier(prometheumComponent, 0);
                     var changedComponent = attributeComponent.withModifierAdded(Attributes.ATTACK_DAMAGE, modifier, EquipmentSlotGroup.MAINHAND);
                     itemStack.set(DataComponents.ATTRIBUTE_MODIFIERS, changedComponent);
                 }
