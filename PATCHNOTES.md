@@ -135,6 +135,18 @@ Add your items to `#mythicmetals:adds_fold_to_midas_gold_sword`.
 
 - Enchanted Midas Gold Block is not enchanted when placed. 
   - This requires a completely new system for a single block. I will probably revisit this, but not in the near future
+- Old Midas Gold Swords have weird damage values
+  - There is a datafixer for this built into the mod which should update the data when the world is upgraded.
+  - **This is experimental! Make a backup before upgrading your world!**
+  - Be sure to report any issues related to this on the [Issue Tracker](https://github.com/Noaaan/MythicMetals/issues)
+- Crashes with Lithium
+  - There is a known bug with Lithium and Additional Entity Attributes which will crash your game seemingly at random. 
+  - A fix is being worked on, see [this linked issue.](https://github.com/DaFuqs/AdditionalEntityAttributes/issues/60)
+- Blocks do not have correct map colors
+  - Will be fixed in a future update
+- Some blocks/ores do not have correct sounds
+  - Will be fixed in a future update
+
 
 # 0.25.2
 
