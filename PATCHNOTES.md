@@ -146,6 +146,8 @@ Add your items to `#mythicmetals:adds_fold_to_midas_gold_sword`.
   - Will be fixed in a future update
 - Some blocks/ores do not have correct sounds
   - Will be fixed in a future update
+- Roughly Enough Items does not display Midas Gold Sword folding and upgrades correctly
+  - Will also be fixed in a future update
 
 
 # 0.25.2

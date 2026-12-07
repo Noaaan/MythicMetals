@@ -83,7 +83,7 @@ public class MythicMetalsClient implements ClientModInitializer {
             ClientCommandRegistrationCallback.EVENT.register((dispatcher, _) -> WikiRendererArmorStandExporter.register(dispatcher));
         }
 
-        // TODO - Enchanted Block renderer for Enchanted Midas Gold Block
+        // FIXME - Enchanted Block renderer for Enchanted Midas Gold Block
         //net.fabricmc.fabric.api.client.renderer.v1.Renderer.register(TODO());
 
         HudElementRegistry.addFirst(RegistryHelper.id("carmot_shield_hud"), (guiGraphics, _) -> CarmotShieldHudHandler.render(guiGraphics));
@@ -154,7 +154,7 @@ public class MythicMetalsClient implements ClientModInitializer {
         RangeSelectItemModelProperties.ID_MAPPER.put(RegistryHelper.id("time"), TrueTimeProperty.CODEC);
         RangeSelectItemModelProperties.ID_MAPPER.put(RegistryHelper.id("midas_gold"), MidasGoldProperty.CODEC);
         ConditionalItemModelProperties.ID_MAPPER.put(RegistryHelper.id("has_drill_fuel"), HasDrillFuelProperty.CODEC);
-        // TODO
+        // FIXME
 //        ModelPredicateProviderRegistry.register(RegistryHelper.id("funny_day"), (stack, world, entity, seed) ->
 //            (StringUtilsAtHome.isFunnyDay()) ? 1 : 0);
 //

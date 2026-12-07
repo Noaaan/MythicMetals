@@ -5,7 +5,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
-/// Simple record that contains all necessary information for registering a block
+/// Simple record that contains all necessary information for registering and generating data for blocks
 public record BlockWithMiningLevel(
     Block block,
     ResourceKey<Block> blockKey,

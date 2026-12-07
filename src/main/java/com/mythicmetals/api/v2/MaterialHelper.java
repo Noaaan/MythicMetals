@@ -14,7 +14,7 @@ public class MaterialHelper {
 
     @SuppressWarnings("UnstableApiUsage")
     public static void init() {
-        ReflectionUtils.iterateAccessibleStaticFields(MythicMaterials.class, Material.class, (material, name, field) -> {
+        ReflectionUtils.iterateAccessibleStaticFields(MythicMaterials.class, Material.class, (material, name, _) -> {
             if (material.armorSet() != null) {
                 ARMOR_MAP.put(name, material.armorSet());
             }
@@ -25,7 +25,7 @@ public class MaterialHelper {
                 BLOCK_SET_MAP.put(name, material.blockSet());
             }
             if (!material.extraBlocks().isEmpty()) {
-
+                // TODO - is this needed?
             }
         });
     }
